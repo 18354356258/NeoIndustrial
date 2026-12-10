@@ -14,6 +14,23 @@
 
 ---
 
+> ⚠️ **Product line (read first)**
+>
+> This document describes the **Windows desktop edition (WinForms, v2.6.x series)**.
+>
+> The **Enterprise Edition** has since become the **WEB Enterprise Edition (browser platform, v3.28.1, 10 Dec 2026)** — a different product line from the open-source desktop client in this repo, with different numbers:
+>
+> | Dimension | Desktop (this doc) | WEB Enterprise (current) |
+> |---|---|---|
+> | Form factor | Windows WinForms single binary (`IndustrialDataCollection.exe`) | Server + browser, multi-user |
+> | Protocol drivers | 40 industrial drivers | **24 collectable** (21 built-in + 3 bundled plugins) |
+> | Databases | 5 written in parallel | **7** written in parallel (adds Oracle / Dameng DM8) |
+> | MCP tools | 44 | **255** |
+> | Version | v2.6.x (Jul 2026) | **v3.28.1** (10 Dec 2026) |
+>
+> For the latest WEB Enterprise capabilities and figures, see the "WEB Enterprise Edition" section of `README.md` and the product-line index in `docs/README.md`.
+
+
 ## 1. Platform Overview
 
 ### 1.1 What is it
