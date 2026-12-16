@@ -12,6 +12,16 @@ Montréal, 16–17 February 2027 (non-archival).
 | `NeoIndustrial_AAAI27_BridgeB2_poster_A0.pdf` | The poster, A0 portrait, one page |
 | `NeoIndustrial_AAAI27_BridgeB2_talk_15min_EN.mp4` | The 15-minute talk: English narration, English and Chinese subtitles |
 
+## Acceptance
+
+- **Venue:** AAAI-27 Bridge Programme, *From Agent Benchmarks to Deployment Evidence* (Bench2Evidence),
+  Montréal, 16–17 February 2027. Non-archival.
+- **Decision:** Accept — presented as a **poster** (submission #79). Notification: 14 December 2026.
+- **Review:** one official review, rating 6 (marginally above acceptance threshold), confidence 4;
+  recommendation: poster. This camera-ready revision answers the two points the review asked for — the
+  definition of the recall metric and the failure-class claim — and adds the run provenance of the six constraints.
+- **Also accepted:** statement of interest (#13) for the Bridge audit teams.
+
 ## The paper (8 pages)
 
 Three kinds of deployment evidence from a platform that runs on one aluminium-extrusion line
