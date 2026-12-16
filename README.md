@@ -21,6 +21,12 @@
 
 ---
 
+> **Academic** — a deployment of this platform is reported in the paper
+> *Deployment Evidence from a Live Industrial Platform: Tool Gating, Execution Governance, and What We Refused to Automate*
+> (Chenglong Zhang, Luchang Cui), accepted as a poster at the **AAAI-27 Bridge Programme "From Agent Benchmarks to Deployment Evidence"**
+> (Bench2Evidence, Montréal, 16–17 February 2027; non-archival).
+> The 8-page paper, the A0 poster and a 15-minute talk are in [`academic/`](academic/).
+
 ## 🌐 WEB Enterprise · 15-Minute Full Demo
 
 <div align="center">
