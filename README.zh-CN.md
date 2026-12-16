@@ -28,6 +28,9 @@ GitHub：<https://github.com/18354356258/NeoIndustrial> ｜ Gitee：<https://git
 
 ---
 
+> **学术** —— 本平台的一次现场部署已写成论文《Deployment Evidence from a Live Industrial Platform: Tool Gating, Execution Governance, and What We Refused to Automate》（张成龙、崔鲁昌），被 **AAAI-27 Bridge "From Agent Benchmarks to Deployment Evidence"（Bench2Evidence）** 接收为海报（poster；蒙特利尔，2027 年 2 月 16–17 日；非归档）。
+> 8 页论文、A0 海报与 15 分钟宣讲视频见 [`academic/`](academic/)。
+
 ## 🌐 WEB 企业版 · 15 分钟完整演示
 
 <div align="center">
