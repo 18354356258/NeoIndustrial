@@ -64,9 +64,9 @@ One continuous walkthrough — real UI, real device data — from **shop-floor d
 ### What is the WEB Enterprise Edition?
 
 - **One process**: acquisition, database writes, MQTT, REST API and AI all run inside a single service — no middleware to glue together.
-- **24 collectable protocol drivers** (21 built-in + 3 bundled plugins: BACnet, EtherNet/IP, OPC UA) in 7 categories (9 legacy drivers removed for licensing or compliance, 11 skeleton drivers deleted because their protocol layer was never implemented correctly — we ship only drivers that actually read data), plus **7 database drivers** written in parallel, including Dameng DM8. Hot-loaded plugins. Current build: **v3.28.1**.
+- **24 collectable protocol drivers** (21 built-in + 3 bundled plugins: BACnet, EtherNet/IP, OPC UA) in 7 categories (9 legacy drivers removed for licensing or compliance, 11 skeleton drivers deleted because their protocol layer was never implemented correctly — we ship only drivers that actually read data), plus **7 database drivers** written in parallel, including Dameng DM8. Hot-loaded plugins. Current build: **v3.29.95**.
 - **Semantic layer + 3D knowledge graph**: nine entity classes with attribute inheritance, 17 relation types, 12 event handling modes; ontology modelling, data mapping, force / star-orbit / chord layouts, rotate and zoom.
-- **Hermes Agent**: reads the platform's own data, decomposes tasks, calls tools, produces dashboards and HTML reports. The platform exposes **255 built-in MCP tools** (unique names; each configured data source adds query aliases at runtime).
+- **Hermes Agent**: reads the platform's own data, decomposes tasks, calls tools, produces dashboards and HTML reports. The platform exposes **267 built-in MCP tools** (unique names; each configured data source adds query aliases at runtime).
 - **Domestic stack ready**: Dameng / Kylin, SELinux enforcing mode, single-root tar deployment, offline version upgrade, versions switchable and reversible from the web UI.
 - **Execution governance**: writes move as command tickets — dry run on the same validation path as real dispatch, approval by a named person, expiry, interlock and circuit breaker, read-back reconciliation with five verdicts. Implemented and validated on the test channel; no action has ever been executed on a production machine tool.
 
@@ -525,12 +525,12 @@ One protocol driver core, two delivery forms: the **Community Edition** is a des
 
 | Capability | Community Edition (this repo) | WEB Enterprise Edition |
 |----------|:---:|:---:|
-| Industrial protocol drivers (PLC / CNC / general) | 39 | **24 collectable** (21 built-in + 3 bundled plugins; v3.28.1; same core — 9 removed for licensing/compliance, 11 skeleton drivers removed because they never worked; BACnet / EtherNet/IP / OPC UA now ship as plugins) |
+| Industrial protocol drivers (PLC / CNC / general) | 39 | **24 collectable** (21 built-in + 3 bundled plugins; v3.29.95; same core — 9 removed for licensing/compliance, 11 skeleton drivers removed because they never worked; BACnet / EtherNet/IP / OPC UA now ship as plugins) |
 | Millisecond MQTT push | ✅ | ✅ |
 | SQLite / MySQL / SQL Server / PostgreSQL | ✅ | ✅ |
 | TDengine time-series database | ✅ | ✅ |
 | Dameng DM8 (domestic database) | ❌ | ✅ |
-| MCP AI tools | 44 | **255** (v3.28.1) |
+| MCP AI tools | 44 | **267** (v3.29.95) |
 | **Driver management (categories / upload / AI-added)** | ❌ | ✅ |
 | REST API | ✅ | ✅ |
 | CSV bulk import/export | ✅ | ✅ |
@@ -551,7 +551,7 @@ One protocol driver core, two delivery forms: the **Community Edition** is a des
 | **Multi-generation rolling config backups** | ✅ | ✅ |
 | **Commercial license · technical support** | ✅ | ✅ |
 
-> WEB Enterprise numbers reflect the current build, **v3.28.1** (10 December 2026).
+> WEB Enterprise numbers reflect the current build, **v3.29.95** (22 December 2026).
 
 > 🖥️ **Community Edition**: single-machine desktop, works offline, 39 drivers out of the box — ideal for deep acquisition on one plant/machine and for edge-side deployment.
 > 🌐 **WEB Enterprise Edition**: the whole factory in a browser — multi-user collaboration, AI multi-agent orchestration, 2D/3D knowledge graph and Xinchuang support. See the next section.
@@ -610,11 +610,11 @@ This video is a complete walkthrough of the **WEB Enterprise Edition** — from 
 
 | Capability | Details |
 |------|------|
-| 🔌 Industrial protocol drivers | **24 collectable** drivers (21 built-in + 3 bundled plugins: BACnet, EtherNet/IP, OPC UA) in the current build (v3.28.1), organized into 7 driver categories — pick the category first, then the driver. 9 legacy drivers (OPC UA, PROFIBUS, DeviceNet, CC-Link, OPC UA PubSub, Sparkplug B, Mazak, DLMS/COSEM, IEC 61850) were removed for licensing or compliance; if a site needs one, a compliant implementation can be loaded as a plugin |
+| 🔌 Industrial protocol drivers | **24 collectable** drivers (21 built-in + 3 bundled plugins: BACnet, EtherNet/IP, OPC UA) in the current build (v3.29.95), organized into 7 driver categories — pick the category first, then the driver. 9 legacy drivers (OPC UA, PROFIBUS, DeviceNet, CC-Link, OPC UA PubSub, Sparkplug B, Mazak, DLMS/COSEM, IEC 61850) were removed for licensing or compliance; if a site needs one, a compliant implementation can be loaded as a plugin |
 | 🧩 Driver management | A single driver inventory: driver / category / source / provider / size / installed at / status, filterable by keyword, source and category. **Commercial-licensed drivers you have purchased, or open-source drivers, can be uploaded by you**; built-in drivers can be disabled and restored, plugin drivers can be deleted |
 | 🤖 AI adds drivers | For a protocol the platform does not have, just ask the built-in AI to search online: it explains the source and the license, and installs into the category you choose once you agree. The source URL and time are recorded server-side, and the inventory marks it "Added by AI" |
 | 🗄️ Parallel database writes | 7 kinds: SQLite / MySQL / SQL Server / PostgreSQL / Oracle / TDengine / Dameng DM8 (domestic, Xinchuang-ready) |
-| 🤖 MCP atomic tools | **255** built-in AI-callable tools (unique names; each configured data source adds query aliases at runtime), covering device collection & control, collection drivers, data sources, offline cache, Fabric time-series analysis and industrial semantics |
+| 🤖 MCP atomic tools | **267** built-in AI-callable tools (unique names; each configured data source adds query aliases at runtime), covering device collection & control, collection drivers, data sources, offline cache, Fabric time-series analysis and industrial semantics |
 | 🧠 AI multi-agent | Built-in chat workspace; create your own agents, grant each one a capability boundary, and let them collaborate by dispatching tasks |
 | 🔬 Fabric time-series engine | 27 hot-pluggable operators: aggregate / correlation / anomaly / digital-twin benchmarking / rate / accumulate / threshold / prediction… |
 | 🕸️ Industrial semantics & knowledge graph | 9 entity classes with attribute inheritance, 17 variable relation types, 12 event handling modes; 2D/3D graph visualization |
@@ -658,7 +658,7 @@ Connecting a device is a two-level choice — **category first, then driver** �
 | Semiconductor | none built in (SECS/GEM framing was wrong); plugin only | 0 |
 | General / other | HTTP REST, OPC DA (Windows only), SNMP | 3 |
 
-> **24 collectable drivers** in total (21 built-in + 3 bundled plugins, v3.28.1). Empty categories stay visible in the UI and accept imported plugin drivers — we do not pad the list with stubs that look supported but read nothing.
+> **24 collectable drivers** in total (21 built-in + 3 bundled plugins, v3.29.95). Empty categories stay visible in the UI and accept imported plugin drivers — we do not pad the list with stubs that look supported but read nothing.
 
 What the driver management page does:
 
