@@ -1,6 +1,6 @@
-﻿# NeoIndustrial · Industrial Data Acquisition & Analytics
+# NeoIndustrial · Industrial Data Acquisition & Analytics
 
-[中文](README.zh-CN.md) | **English**
+[中文](README.md) | **English**
 
 <div align="center">
 
@@ -20,12 +20,6 @@
 </div>
 
 ---
-
-> **Academic** — a deployment of this platform is reported in the paper
-> *Deployment Evidence from a Live Industrial Platform: Tool Gating, Execution Governance, and What We Refused to Automate*
-> (Chenglong Zhang, Luchang Cui), accepted as a poster at the **AAAI-27 Bridge Programme "From Agent Benchmarks to Deployment Evidence"**
-> (Bench2Evidence, Montréal, 16–17 February 2027; non-archival).
-> The 8-page paper, the A0 poster and a 15-minute talk are in [`academic/`](academic/).
 
 ## 🌐 WEB Enterprise · 15-Minute Full Demo
 
@@ -56,15 +50,14 @@ One continuous walkthrough — real UI, real device data — from **shop-floor d
 
 ### Video walkthrough (English subtitles)
 
-- `NeoIndustrial_EN.mp4` — full 15-minute demo of the running system:
-  [watch](picture/NeoIndustrial_EN.mp4)
+- `NeoIndustrial_EN.mp4` — full 15-minute demo of the running system: [watch on GitHub](https://github.com/18354356258/NeoIndustrial/blob/main/picture/NeoIndustrial_EN.mp4) (the same file is also in this repo’s `picture/`)
 - Subtitles: `NeoIndustrial_EN.srt` — download both files into the same folder and open
   the video in VLC; the subtitles load automatically.
 
 ### What is the WEB Enterprise Edition?
 
 - **One process**: acquisition, database writes, MQTT, REST API and AI all run inside a single service — no middleware to glue together.
-- **24 collectable protocol drivers** (21 built-in + 3 bundled plugins: BACnet, EtherNet/IP, OPC UA) in 7 categories (9 legacy drivers removed for licensing or compliance, 11 skeleton drivers deleted because their protocol layer was never implemented correctly — we ship only drivers that actually read data), plus **7 database drivers** written in parallel, including Dameng DM8. Hot-loaded plugins. Current build: **v3.29.95**.
+- **24 collectable protocol drivers** (21 built-in + 3 bundled plugins) in 7 categories (9 legacy drivers removed for licensing or compliance, 11 skeleton drivers deleted because their protocol layer was never implemented correctly — BACnet / EtherNet/IP / OPC UA now ship as plugins). **7 database kinds written in parallel** including Dameng DM8, hot-loading plugins, usable right after install. Current build: **v3.29.60**;
 - **Semantic layer + 3D knowledge graph**: nine entity classes with attribute inheritance, 17 relation types, 12 event handling modes; ontology modelling, data mapping, force / star-orbit / chord layouts, rotate and zoom.
 - **Hermes Agent**: reads the platform's own data, decomposes tasks, calls tools, produces dashboards and HTML reports. The platform exposes **267 built-in MCP tools** (unique names; each configured data source adds query aliases at runtime).
 - **Domestic stack ready**: Dameng / Kylin, SELinux enforcing mode, single-root tar deployment, offline version upgrade, versions switchable and reversible from the web UI.
@@ -505,6 +498,74 @@ High-frequency time-series workloads land in TDengine through its REST interface
 
 ![TDengine data](picture/TD数据.png)
 
+### 📝 WEB Enterprise recent evolution (v3.26.266 → v3.30.08)
+
+> Only field-visible changes; each has a measured record in the version-change log.
+
+| Version | Change |
+|---|---|
+| v3.27.1 | **Single-source turn verdict**: badge, execution summary and stored field read one verdict — a successful pure-query turn is no longer labelled "incomplete"; **write approval tightened** to L3 by default (reversible) |
+| v3.27.2 | Per-point **"store to database" switch actually enforced**; **subject lock** (no mid-answer device switch) |
+| v3.27.3 | **Attribution check**: another device's numbers written into a conclusion are flagged and downgraded to human review |
+| v3.27.4 | REST device status reports **real runtime state** (all 8 previously said "stopped"); **point config audit** (report only); health check separates collectable from empty-shell devices |
+| v3.27.5 | **Conversation summary was never sent to the model** (long chats lost early agreements) — fixed; context guard accumulated per round (squared) and forced early wrap-up — fixed; driver counts unified (21 injected vs 24 selectable vs 28 listed) |
+| v3.27.6–8 | **Timezone aligned end to end**: UTC in storage, local 24-hour on every surface; Fabric epoch was 8.00 h behind truth (measured) — fixed; a non-existent tool name (`write_file`) in prompts replaced with the real one |
+| v3.27.9 | **Web search restored** (Bing 302 was treated as unreachable, producing a false "egress gateway blocking" message); failure text now reports per-backend facts |
+| v3.28.0 | **Data-stale watch is configurable** (enable / threshold / per-device exemption) — the threshold used to be hard-coded at 10 minutes with no UI, so hourly-polled meters alarmed every hour |
+| v3.30.08 | **30-day trial + trial limits**: unactivated installs get a 30-day trial from first start; trial capped at 2 devices and 2 users; once expired, only the activation page is reachable (skip is gone) |
+| v3.30.07 | **Duplicated AI answers, second net**: before finalizing, collapse a whole from-the-start restatement (A + A + rest → A + rest, deleting only the verbatim duplicate); covers the case 3.30.06's per-merge fix missed — a full restatement inside a single stream |
+| v3.30.06 | **Fix duplicated AI answers**: continuation / goal-round merge now detects a from-the-start restatement and rebuilds (old prefix + new text) instead of appending both copies |
+| v3.30.05 | **Mid-run follow-ups steer the running task**: a message sent while a task is running is injected into the tool loop on the next round (no longer waits for the turn to end); queue chips list each message with per-item and clear-all cancel |
+| v3.30.04 | **Model management: one-click "Set as default"** (row button + visible checkbox in the edit dialog); **task card "tool calls · duration" now live-updates during a run** (previously only written at turn end, showed 0 while running) |
+| v3.30.03 | **Single-row chat composer**: input and the "Enter to send / attach / send" controls share one row (removed the empty band), shorter composer; selected device/attachment chips moved above the input (shown only when present) |
+| v3.30.02 | **SearXNG bundle rides the upgrade path**: the upgrade page places the package's searxng/ into the deploy root on first upgrade (kept as-is if present); install scripts warn on duplicate searxng containers; docs fixes |
+| v3.30.01 | **Web search settings page redesign + SearXNG bundled in delivery packages**: two-column layout (backend radio cards, toggle, structured connectivity test: reachable / unreachable / not configured); Windows & Linux packages ship searxng/ (compose + config template + one-click install scripts + ~106MB offline image); point it to http://127.0.0.1:8888 after install |
+| v3.29.105 | **SearXNG web search + settings page + intranet bridge**: System settings → Web search (backend / URL / language / count / timeout / allow-private / trusted hosts / outbound proxy, defaults + connectivity test); local/intranet SearXNG on any port; AI can use get_web_search_config (diagnose) and set_web_search_config (ai:manage) |
+| v3.29.104 | **Delete single task card**: each card in the Tasks sheet gets a Delete button (with confirm, own cards only; the chat itself is untouched) |
+| v3.29.103 | **Task sheet cleanup**: plain Q&A / chitchat is no longer a task (no tool calls, no deliverables → hidden from list and stats); list shows last 30 days, storage keeps 90 days; added "Clear accepted" |
+| v3.29.102 | **Intent frames go live + custom tools v2**: the intent frame is injected into the system prompt, boosts deliverable-relevant tools in assembly, is stored on the task card, and feeds the deliverable-expectation verdict; custom tools are callable by all signed-in users (registration still ai:manage) with static dangerous-script screening, child-process environment minimisation and audit logs |
+| v3.29.101 | **Intent frames (shadow) + tool metadata / category search + missing-tool protocol + custom tools**: each turn records an intent frame (deliverable / constraints / unknowns); tool_search supports `category` browsing and returns category/risk; an explicit missing-tool protocol (search → web/skills → self-build → ask_user) with triggers; new custom_tool_save / custom_tool_run / list_custom_tools (script-based custom tools, ai:manage, searchable and callable) |
+| v3.29.100 | **Unified content continuation + structured summary state + entry cleanup + 30-case business regression set**: large content reads use offset/max_chars + next_offset (workspace files / pages / PDF); summary is followed by structured state (confirmed constraints / deliverables / past pitfalls); Skills and Evolution admin-only entries; 30-case business regression set (24 positive + 6 negative) with a scorer |
+| v3.29.99 | **Task cards + deliverables**: every real request becomes a task card (status / deliverables / accept / tool calls / duration), new "Tasks" sidebar tab with a 30-day one-shot success rate; 5 common task templates in the empty state; regular users can use *their own* scheduled tasks and workspace files (resource-level permission); role/profile injected into the system prompt; new "Tasks" group on the AI quality dashboard |
+| v3.29.98 | **User activity details + in-site message isolation + admin menu consolidation**: page_view now records IP/detail/UA; in-site messages carry an owner (each user sees only their own; system messages for ai:manage), attachments no longer anonymous and cannot open another user's dashboard; System performance / Tool approvals / AI quality dashboard folded into in-page tabs under Storage & Cleanup and AI master switch; Watchdog shown on Windows only; in-site messages auto-pruned |
+| v3.29.97 | **AI idle-loop governance, P1 four items**: auto-continue prompt carries a failure digest (tool × count) and "auto-continue N/2"; `page_publish` same-name overwrite skips identical content and archives the old version to `_history` (keep 3); `export_document` keeps an explicit filename (no timestamp, overwrites) and blocks probe files; **session-level tool budget** (300 calls per 60-min window, then wrap up) |
+| v3.29.96 | **AI failure circuit-breaker trio**: account capability boundary declared up front in the system prompt (denied ops + alternatives when no ai:manage); permission denials carry the alternative path on the first refusal (page_publish / export_document); hard breaker after 3 consecutive same-cause failures and per-turn breaker at >50% failure rate (root cause: the 12-23 case — 66 turns, 1998 calls, 346 permission denials, 72 idle minutes) |
+| v3.29.95 | **Excel attachments, three upgrades**: `get_attachment_xlsx` reads on demand (overview / row ranges / in-memory SQL GROUP BY, no python needed); `export_document` accepts `sheets` for multi-sheet workbooks; preview widened 30→50 rows with a hint to continue reading |
+| v3.29.94 | **File logs: “Clean selected”** (delete checked days, today included); **scheduled log cleanup** (Housekeeping 30-min loop trims file logs + DB logs by retention days) |
+| v3.29.93 | **ontology_query now returns code/path** (disambiguates same-name nodes) + kind-alias note; **Hermes built-in persona updated** (risk-graded write rule, skill self-supply, semantic-layer fact; existing prompts migrated) |
+| v3.29.92 | **Faster Enter-to-reply in AI chat**: non-task chit-chat/Q&A turns skip the non-streamed tool-decision round and stream directly without tools, with thinking disabled; task turns unchanged |
+| v3.29.91 | Academic Achievements page: hero title colour fixed (white) + the #79 review & decision record (4-page PDF) embedded in the evidence section; 31 upgraded via the in-platform hot-update path |
+| v3.29.90 | 8-page paper switched back to the attached camera version (PaperC_Bridge8p_camera.pdf); 31 upgraded through the in-platform “System upgrade” hot-update path (upload → switch → restart), validating that path |
+| v3.29.89 | **“Academic Achievements” tab in the manual header**: two AAAI-27 Bridge Bench2Evidence papers accepted — an 8-page deployment report (Submission #79 · Accept, revised camera-ready r1) and a 2-page statement of interest (Submission #13 · Accept as Statement of Interest); full texts embedded, A0 poster and both OpenReview acceptance screenshots shown in the manual; /help?tab=academic deep link; manuals updated in three languages (approval mode 0 default, skill store + AI skill self-supply, full-capability write-tool default 92) |
+| v3.29.88 | **Skills store rebuilt**: whole page scrolls; card grid with Chinese category chips, Chinese hints (e.g. "Excel · Office docs"), real ★star counts (seed repos no longer show 0), sort/updated/license; Chinese keywords search GitHub ("表格" → excel); **AI self-planning + skill self-supply**: plan with todo first, and when a skill is missing autonomously skill_discover → preflight → skill_install → skill_open and follow it |
+| v3.29.87 | **Tool approval now defaults to "AI decides + audit trail"** (mode 0; can still switch back to manual approval) + **Skills page is now a store** (GitHub search / preflight / one-click install + manual source install) + **User activity page**: date range comes first, action/user dropdowns linked to the range, header shows name instead of employee ID |
+| v3.29.86 | **Thread-pool starvation fix + zombie-circuit idle loop stop**: ThreadPool.SetMinThreads(128); graph loop exits after 2 consecutive cancellations |
+| v3.29.85 | **Fix intermittent stalls (full plugin rescan every minute)**: after the 60s DriverCounts snapshot TTL, any page reading DriverCount (login/collector) called ListAll → unconditional Rescan() reloading all plugins (~2.9s), queueing every request for 3–10s; now EnsureFresh compares a directory fingerprint and only rescans when plugin files actually changed |
+| v3.29.84 | **Fix blank/jammed graph on /semantic?tab=graph**: the script route table is now query-aware (QueryExtras: semantic + tab=graph → semantic-graph.js) and the page-scripts.js guard understands queries; rev587 matched path only and missed this embedded component, leaving __sgInit/__sgReceive undefined and making the layout loop stall 60s per interop call |
+| v3.29.83 | **Per-page lazy script loading**: App.razor now emits only the scripts a route needs (4 layout scripts globally; Sortable/device-tree/driver-cascade/CSV import only on collector, the 90KB graph script only on /semantic-graph) — any page drops from ~290KB to ~20–120KB; new page-scripts.js guard reloads the page if an enhanced-navigation lands on a script-heavy page |
+| v3.29.82 | **Faster page switches**: response compression (Brotli/Gzip) enabled for JS/CSS/HTML (e.g. ai-chat.js 53.5KB→20.6KB, app.css 104KB→34.6KB, blazor.web.js 187KB→63KB); versioned static assets (?v=current version) get a 7-day strong cache so switching pages no longer revalidates every file |
+| v3.29.81 | **User-management hardening (built-in admin account protection)**: the admin account's password/profile/role/active-state/deletion can only be changed by admin itself (other admin-role users are refused at the service layer, UI entry hidden); fixed password-reset missing actor (feature was broken); added actor gates to SetUserDataPermissions/SetOrgDataPermissions (permission:manage), ImportUsers fail-open → fail-closed + actor pass-through, AdminController Actor for all calls, granting/creating admin role requires permission:manage |
+| v3.29.80 | **Model fetch returns metadata + auto vision detection**: fetching /models now parses and shows display name / context length / image-input support (input_modalities etc.); clicking an entry fills the config (still editable); if the current model lacks the Vision tick but /models metadata says it accepts images, Vision is auto-enabled and persisted and images/scanned PDFs go straight to the model; fixed a bug where editing an existing model never saved Vision/continuations/timeout fields |
+| v3.29.79 | **Write-tool permissions can be granted in-dialog + vision self-check fixed**: when a write tool is denied, the AI can call request_tool_permission to show a confirmation card in the chat — "Allow and continue" grants it (same permission boundary as capability_grant + audit) and the task resumes; capability_status vision now does a real probe (18432 reachable or a model with Vision), failure texts point to ticking "can read images"; historical images are reloaded from disk when the model has Vision; GuessVision recognises deepseek-flash etc. |
+| v3.29.78 | **Per-database query timeout + event-log start/stop switch**: query timeout is no longer a flat 30 s — call parameter timeout_seconds (5–300) > data-source setting queryTimeoutSeconds (5–600) > per-DB default (TDengine 30 / MySQL·SQLite 60 / SQL Server·PostgreSQL·Oracle·Dameng 90); timeout errors now give three ways out (narrow the SQL, pass timeout_seconds, raise the source setting); the event-log page gains an "Auto-log collection start/stop" switch (default on; when off, no automatic start/stop records are written, semantic rules and alarms are unaffected) |
+| v3.29.77 | **MCP platform self-description fully refreshed**: introduce_platform and the MCP connect instructions now cover the last two months of AI capabilities (background tasks / multi-session isolation, process replay & execution summary, skills market, agent-cluster collaboration, the AI delivery toolchain, data & time-zone discipline, R2R packaging) — AI clients no longer see a v3.26-era picture of the platform |
+| v3.29.76 | **Publish with ReadyToRun (R2R)**: deliverable packages ship assemblies pre-compiled to native machine code, so the JIT cold-start window after every upgrade restart shrinks significantly (previously the first few minutes after a restart felt slow when switching pages); package size grows by roughly a third |
+| v3.29.75 | **Galaxy gold toned down + compact golden nucleus**: the broad warm-gold haze is pulled back (bulge glow and centre wisps blend gold heavily into violet; CSS warm halo .15→.08), returning mainly to the violet→blue gradient; a small dense cluster of bright gold particles is added at the very centre (tiny but clearly visible, drawn on top); warm-orange arm stars 35%→30% |
+| v3.29.74 | **Chat galaxy centre gets a real-galaxy colour gradient**: the centre is no longer one flat blue-violet blob — modelled on real galaxy photos, it now has a radial temperature gradient of "warm golden bulge → violet transition ring → blue arms" (bulge soft glow goes warm gold; innermost core grains bright gold/cream), and the arm accents become scattered bright stars of three populations (blue-white / warm orange / pure white); the lightning layer is unchanged |
+| v3.29.73 | **Login nebula: a touch of purple in the golden core + cloud lightning**: the Nebula Gravity theme's golden core now mixes in a few violet particles (~17% of the core particles) and a faint blue-violet glow; the same intermittent, subtle cloud-lightning layer from the chat home (a soft glow lighting the core clouds + faint arcs) is now on the login nebula too |
+| v3.29.72 | **Welcome page by default + cross-conversation isolation + purple centre & cloud lightning**: the Hermes Evolution button lands on the nebula welcome page (a session opens only when its label is clicked); background runs only update the UI state of the session being viewed, queued/auto-continue messages are per-session (A's queued message can no longer be sent into B), and the stop button only stops the current session; the nebula centre gets a touch of purple plus intermittent, subtle "cloud lightning" (a soft glow lighting the core clouds and faint arcs) |
+| v3.29.71 | **Chat nebula green → deep blue**: the mint-green nebula (and its green glow) becomes a small deep-blue nebula (blue [.13,.32,.82] / blueDeep [.05,.14,.50] / blueWhite [.64,.78,1.00]; the arm accent colour goes deep blue too); the login page's reduced-gold core stays unchanged |
+| v3.29.70 | **Chat nebula gold → green**: the chat home's warm-gold core/glow is replaced by a small amount of tech mint-green nebula (~4.5% wispy green clouds + sparks; the 4.5% warm accent dots in the arms also go green); **the login page's golden core is kept but reduced** (9%→5%, softer glow) |
+| v3.29.69 | **Fixed heading over the chat nebula**: "Hermes Evolution" + subtitle "Let cognition spiral upward" (centered at the top, not rotating with the disc) |
+| v3.29.68 | **Chat home becomes a nebula welcome zone**: the old liquid-core + title + subtitle card is gone; the login page's "Nebula Gravity" galaxy now fills the whole welcome area (responsive 975×526, WebGL 50k points + golden core + pointer parallax); the three suggested prompts become floating chips inside the nebula — orbiting with the disc, highlighted on hover/auto-cycle with a centre→chip dashed link, click fills the input |
+| v3.29.67 | **Nebula visual boost**: slightly larger galaxy (radius 0.47W/0.53H, centre shifted to 0.50W), 30k → 50k particles brighter and thicker, wider spiral arms; new Milky-Way-style **golden core** (9% warm-gold particles Gauss-clustered at the centre, drawn last over the navy core, with a CSS golden glow); left arm no longer clipped |
+| v3.29.66 | **Nebula Gravity is now the default login theme**; chips orbit with the galaxy (0.72 ring, equal radius/speed, hover pins the highlight); galaxy particle parameters aligned to the reference (8% low-alpha large particles placed along the two arms instead of scattered, light-theme palette/size/alpha/field coefficients restored, bright core kept) |
+| v3.29.65 | **New login theme "Nebula Gravity"**: WebGL galaxy on the left (30k points, two spiral arms + core + dust, differential rotation, perspective tilt) with pointer-move yaw/tilt parallax; six feature chips (Data Acquisition / Semantic Graph / Hermes Evolution / Multi-source Data / Process Orchestration / Knowledge Base) float over the star field, highlighting on hover or auto-cycle with a dashed centre→chip link; the previous three themes are untouched |
+| v3.29.64 | **Caliber dictionary meets real columns**: `field_alias_lookup` gains `scan_columns=true` (scans exposed data-source column names/comments with the aliases, returns candidate table.column); new `flow_diff` tool (node/edge/binding diff between two released versions) |
+| v3.29.63 | **Data-field caliber dictionary**: alias dictionary v2 (id / formula / unit); new read-only tool `field_alias_lookup` (shop-floor term → canonical concept + aliases + formula + unit + cautions + match evidence); prompt block now carries the caliber and points to the tool |
+| v3.29.62 | **Flow metadata governance**: flow validation now returns per-issue stepId / problem type / expected / actual / fix, plus a byKind aggregate and a per-node problemSteps list (no longer clipped by the 2000-char result summary); steps gain a **process-type enum** (feed / process / inspect / rework / store / other), nodes can be filtered by process type, bound device or bound table, and runtime metrics can be fetched together with the graph |
+| v3.29.61 | **Chat "regenerate" now re-answers in place** — later turns are no longer deleted and the question is no longer re-sent as a new message; the regenerated answer only sees context up to its own question, and the old answer is replaced only once the new run actually starts |
+
 ### 🛡️ Reliability & configuration safety net
 
 | Mechanism | Behavior |
@@ -525,12 +586,12 @@ One protocol driver core, two delivery forms: the **Community Edition** is a des
 
 | Capability | Community Edition (this repo) | WEB Enterprise Edition |
 |----------|:---:|:---:|
-| Industrial protocol drivers (PLC / CNC / general) | 39 | **24 collectable** (21 built-in + 3 bundled plugins; v3.29.95; same core — 9 removed for licensing/compliance, 11 skeleton drivers removed because they never worked; BACnet / EtherNet/IP / OPC UA now ship as plugins) |
+| Industrial protocol drivers (PLC / CNC / general) | 39 | **24 collectable** (21 built-in + 3 plugins; v3.29.60; same core — 9 removed for licensing/compliance, 11 skeleton drivers removed because they never worked) |
 | Millisecond MQTT push | ✅ | ✅ |
 | SQLite / MySQL / SQL Server / PostgreSQL | ✅ | ✅ |
 | TDengine time-series database | ✅ | ✅ |
 | Dameng DM8 (domestic database) | ❌ | ✅ |
-| MCP AI tools | 44 | **267** (v3.29.95) |
+| MCP AI tools | 44 | **267** (v3.30.08) |
 | **Driver management (categories / upload / AI-added)** | ❌ | ✅ |
 | REST API | ✅ | ✅ |
 | CSV bulk import/export | ✅ | ✅ |
@@ -551,7 +612,7 @@ One protocol driver core, two delivery forms: the **Community Edition** is a des
 | **Multi-generation rolling config backups** | ✅ | ✅ |
 | **Commercial license · technical support** | ✅ | ✅ |
 
-> WEB Enterprise numbers reflect the current build, **v3.29.95** (22 December 2026).
+> WEB Enterprise numbers reflect the current build, **v3.30.08** (25 December 2026).
 
 > 🖥️ **Community Edition**: single-machine desktop, works offline, 39 drivers out of the box — ideal for deep acquisition on one plant/machine and for edge-side deployment.
 > 🌐 **WEB Enterprise Edition**: the whole factory in a browser — multi-user collaboration, AI multi-agent orchestration, 2D/3D knowledge graph and Xinchuang support. See the next section.
@@ -610,7 +671,7 @@ This video is a complete walkthrough of the **WEB Enterprise Edition** — from 
 
 | Capability | Details |
 |------|------|
-| 🔌 Industrial protocol drivers | **24 collectable** drivers (21 built-in + 3 bundled plugins: BACnet, EtherNet/IP, OPC UA) in the current build (v3.29.95), organized into 7 driver categories — pick the category first, then the driver. 9 legacy drivers (OPC UA, PROFIBUS, DeviceNet, CC-Link, OPC UA PubSub, Sparkplug B, Mazak, DLMS/COSEM, IEC 61850) were removed for licensing or compliance; if a site needs one, a compliant implementation can be loaded as a plugin |
+| 🔌 Industrial protocol drivers | **24 collectable** drivers (21 built-in + 3 bundled plugins) in the current build (v3.29.60), organized into 7 driver categories — pick the category first, then the driver. 9 legacy drivers (OPC UA, PROFIBUS, DeviceNet, CC-Link, OPC UA PubSub, Sparkplug B, Mazak, DLMS/COSEM, IEC 61850) were removed for licensing or compliance; if a site needs one, a compliant implementation can be loaded as a plugin |
 | 🧩 Driver management | A single driver inventory: driver / category / source / provider / size / installed at / status, filterable by keyword, source and category. **Commercial-licensed drivers you have purchased, or open-source drivers, can be uploaded by you**; built-in drivers can be disabled and restored, plugin drivers can be deleted |
 | 🤖 AI adds drivers | For a protocol the platform does not have, just ask the built-in AI to search online: it explains the source and the license, and installs into the category you choose once you agree. The source URL and time are recorded server-side, and the inventory marks it "Added by AI" |
 | 🗄️ Parallel database writes | 7 kinds: SQLite / MySQL / SQL Server / PostgreSQL / Oracle / TDengine / Dameng DM8 (domestic, Xinchuang-ready) |
@@ -621,6 +682,9 @@ This video is a complete walkthrough of the **WEB Enterprise Edition** — from 
 | 🧭 Process flow designer | Canvas-based process flowcharts: swimlanes, nodes, links and data-source bindings; saving a flow syncs it into platform process templates (steps resolve to devices); AI can read and write flows (bindings and structure); the canvas embeds read-only into dashboards and the home page, zoomable and clickable |
 | 🗂️ NC program library & DNC | Versioned program library (version + SHA-256 + approval), DNC delivery over three channel kinds (folder / FTP / SFTP) with read-back verification; scheduled reconciliation sorts each machine file into one of five verdicts (matched / mismatch / missing / unexpected / unknown) |
 | 📊 Dashboards · alarms · scheduled jobs | Real-time monitoring wall, 4-level alarms, scheduled reports, in-app messages and a document workspace |
+| 🤖 AI answer trustworthiness | Every turn reports a **single-source execution summary and status badge** (steps / failures / empty results / deliveries / verdict — no longer "goal achieved" beside "incomplete"); **subject lock** keeps a named device from being silently swapped for a similarly named one, and numbers belonging to another device are flagged as an attribution issue and downgraded to human review |
+| 🛡️ AI write approval | Business writes (devices / variables / datasources / ontology / schedules / config reload, L3) are **submitted for approval by default**; an administrator sees tool, arguments, risk level and requester in the tool approval desk before anything runs. L4 (in-process commands / loading assemblies) is gated too |
+| 🔍 Data governance | The per-point **"store to database" switch is actually enforced** (it used to be cosmetic); the health check runs a **config audit** (zero factor / outlier factor within a unit / all points inactive / all storage off — report only, never auto-fix); **timestamps are unified** to local 24-hour on every outward surface (UTC kept in storage); **data-stale watch** is configurable per threshold and per-device exemption |
 | 🪹 Execution governance | Writes move as command tickets: dry run on the same validation path as real dispatch, approval by a named person, expiry, interlock and circuit breaker, all-or-nothing batches with per-item manual retry, playbook conditional branches and chained calls, read-back reconciliation with five verdicts. Validated on the test channel; never executed on a production machine |
 | 👥 Permissions & audit | Three-tier permissions (organization / role / user), user activity tracing, system logs, hardware management |
 | 🌍 Trilingual | Chinese / English / Vietnamese, switchable at runtime, with the built-in product manual in all three |
@@ -650,15 +714,15 @@ Connecting a device is a two-level choice — **category first, then driver** �
 
 | Category | Covers | Built-in drivers |
 |------|------|:---:|
-| Industrial common | Modbus TCP / RTU, Modbus RTU over TCP, Siemens S7, MQTT subscribe, Simulator | 6 |
+| Industrial common | Modbus TCP / RTU, Siemens S7, MQTT subscribe, Simulator | 5 |
 | PLC / industrial control | Mitsubishi MC, Omron FINS / HostLink, Keyence KV, Beckhoff ADS, Mitsubishi FX, Panasonic Mewtocol | 7 |
-| CNC | FANUC FOCAS, Heidenhain, MTConnect, Haas CNC, CNC file channel (FTP) | 5 |
-| Building automation | none built in; **BACnet ships as a bundled plugin** (KNX / DALI / M-Bus still unimplemented — plugin only) | 0 |
+| CNC | FANUC FOCAS, Heidenhain, MTConnect, Haas CNC | 4 |
+| Building automation | none built in (BACnet / KNX / DALI / M-Bus removed — protocol layer never implemented); plugin only | 0 |
 | Power / energy | none built in (IEC 104 / DNP3 / HART-IP same reason); plugin only | 0 |
 | Semiconductor | none built in (SECS/GEM framing was wrong); plugin only | 0 |
 | General / other | HTTP REST, OPC DA (Windows only), SNMP | 3 |
 
-> **24 collectable drivers** in total (21 built-in + 3 bundled plugins, v3.29.95). Empty categories stay visible in the UI and accept imported plugin drivers — we do not pad the list with stubs that look supported but read nothing.
+> **24 collectable drivers** in total (21 built-in + 3 bundled plugins, v3.29.60). Empty categories stay visible in the UI and accept imported plugin drivers — we do not pad the list with stubs that look supported but read nothing.
 
 What the driver management page does:
 
@@ -673,13 +737,13 @@ What the driver management page does:
 | Your scenario | Recommended edition |
 |----------|----------|
 | Single plant, single machine, deep desktop use, semantic layer + dashboards | **Community Edition** — open source in this repository; the client is downloadable from Releases, and a formal license is issued by machine ID |
-| Multi-user online collaboration, plant-wide governance, AI multi-agent, Xinchuang environments | **WEB Enterprise Edition** — apply to the author (licensed by device/machine count) |
+| Multi-user online collaboration, plant-wide governance, AI multi-agent, Xinchuang environments | **WEB Enterprise Edition** — [download the trial package](https://github.com/18354356258/neoindustrial-releases) (30-day trial), or apply to the author (licensed by device/machine count) |
 
 ### How to get it (important)
 
 - **Community Edition (this repository)**: prebuilt client is available for direct download — [GitHub Releases](https://github.com/18354356258/NeoIndustrial/releases) | [Gitee Releases](https://gitee.com/JEDI_MASTER/neoIndustrial/releases)
   Unzip and run (Windows 7 SP1+ with .NET Framework 4.8, no installer needed). Source is AGPLv3 — clone and build it yourself if you prefer. For a formal license, send us your machine code.
-- **WEB Enterprise Edition**: **no public download**. A license must be applied for directly from the author, priced by device/machine count.
+- **WEB Enterprise Edition**: download the **trial package** first — [GitHub · neoindustrial-releases](https://github.com/18354356258/neoindustrial-releases) | [Gitee · neoindustrial-releases](https://gitee.com/JEDI_MASTER/neoindustrial-releases). Unactivated is a **30-day trial** (up to 2 devices, 2 users); activation is required after it expires. A commercial license is applied for directly from the author, priced by device/machine count.
 - **In-app shortcut**: in the desktop client, **Help → Contact Me** opens both repositories and lets you copy the licensing e-mail; the login screen also carries a “Contact Me · Get Enterprise Edition” link.
 
 <img src="picture/联系我.png" width="70%" alt="Contact Me (repositories + licensing)">
